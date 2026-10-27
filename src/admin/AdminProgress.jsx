@@ -587,7 +587,7 @@ export default function AdminProgress({
           </div>
           <p className="anote">
             {game.flat_pricing
-              ? '지금은 장중 어느 시점에 주문해도 그 해 종가로 체결돼요. 차트·애니메이션은 그대로.'
+              ? '지금은 장중 어느 시점에 주문해도 그 해 종가로 체결돼요. 학생 차트에서 틱 탭은 숨겨져요.'
               : '지금은 장중 스텝값으로 체결돼요. 학생이 차트 단타를 하면 [틱 거래 잠금]으로 바꾸세요 — 다음 주문부터 적용.'}
           </p>
         </section>

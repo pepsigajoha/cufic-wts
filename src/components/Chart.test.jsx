@@ -87,6 +87,18 @@ describe('Chart — 헤더 가격은 항상 연말 확정가(장중가 아님)',
   })
 })
 
+it('종가 단일가 체결 중에는 틱 탭을 숨기고 선택 중이던 틱 차트는 일 차트로 전환한다', () => {
+  const props = { stock: baseStock, round: 3, roundYearMap, timerState: 'closed',
+    tradingOpen: false, game: GAME, strokes: [], onStrokesChange: () => {} }
+  const { rerender } = render(<Chart {...props} />)
+  fireEvent.click(screen.getByRole('button', { name: '틱', exact: true }))
+  expect(screen.getByRole('button', { name: '틱', exact: true }).getAttribute('aria-pressed')).toBe('true')
+
+  rerender(<Chart {...props} game={{ ...GAME, flat_pricing: true }} />)
+  expect(screen.queryByRole('button', { name: '틱', exact: true })).toBeNull()
+  expect(screen.getByRole('button', { name: '일', exact: true }).getAttribute('aria-pressed')).toBe('true')
+})
+
 describe('Chart — 진행률(스텝 인덱스)만큼만 실시간 경로를 드러낸다', () => {
   const renderAt = (iso, timerState) => {
     at(iso)

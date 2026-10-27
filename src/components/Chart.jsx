@@ -60,7 +60,8 @@ export default function Chart({
 }) {
   const [tool, setTool] = useState('cursor')
   const [localTfKey, setLocalTfKey] = useState('W') // 초기 마운트 기본 주기 = 주봉
-  const tfKey = timeframe ?? localTfKey
+  const selectedTfKey = timeframe ?? localTfKey
+  const tfKey = game?.flat_pricing && selectedTfKey === 'T' ? 'D' : selectedTfKey
   const setTfKey = (key) => {
     setLocalTfKey(key)
     onTimeframeChange?.(key)
@@ -282,7 +283,7 @@ export default function Chart({
         <div className="tf-wrap">
           <span className="tf-scope">{scopeLabel}</span>
           <div className="tf" role="group" aria-label="차트 기간">
-            {TIMEFRAMES.map((t) => (
+            {TIMEFRAMES.filter((t) => !game?.flat_pricing || t.key !== 'T').map((t) => (
               <button
                 key={t.key}
                 className={tfKey === t.key ? 'on' : ''}
