@@ -2,7 +2,7 @@
 
 **청소년이 조별로 기업을 분석하고 투자 결과를 비교하는 모의투자 게임입니다.** 학생은 차트·재무제표·뉴스를 보고 매매를 결정합니다. 강사가 다음 라운드를 열면 새 연도의 주가로 보유 종목을 다시 평가하고 순위를 갱신합니다.
 
-[프로젝트 코드 보기](https://github.com/pepsigajoha/cufic-wts/tree/chore/code-check-2026-11-17) · [주가 공식](#주가-생성에-쓰는-공식) · [로컬 실행](#로컬에서-실행하기)
+[학생 입장](https://cufic-wts-mobile.vercel.app/) · [관리자 로그인](https://cufic-wts-mobile.vercel.app/?admin=1) · [프로젝트 코드](https://github.com/pepsigajoha/cufic-wts/tree/chore/code-check-2026-11-17) · [주가 공식](#주가-생성에-쓰는-공식) · [로컬 실행](#로컬에서-실행하기)
 
 ![3라운드인 2022년의 틱 차트를 보는 학생 PC 화면](docs/screenshots/student-desktop.png)
 
